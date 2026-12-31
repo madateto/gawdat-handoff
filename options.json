@@ -1,0 +1,590 @@
+{
+ "foam": {
+  "plan": {
+   "long": {
+    "ar": "خطوط طولية",
+    "en": "Straight planks"
+   },
+   "geo": {
+    "ar": "هندسي بمسافات واسعة",
+    "en": "Wide geometric"
+   },
+   "alt": {
+    "ar": "ألواح متبادلة",
+    "en": "Staggered planks"
+   }
+  },
+  "lay": {
+   "2": {
+    "ar": "طبقتين",
+    "en": "Two layers"
+   },
+   "3": {
+    "ar": "3 طبقات بلون زيادة",
+    "en": "Three, with an extra colour"
+   }
+  },
+  "top": {
+   "havan": {
+    "ar": "هافان",
+    "en": "Havana",
+    "sl": "Havana",
+    "hex": "#a5713f"
+   },
+   "lbrown": {
+    "ar": "بني محروق فاتح",
+    "en": "Light burnt brown",
+    "sl": "Svetlo žgano rjava",
+    "hex": "#875236"
+   },
+   "dbrown": {
+    "ar": "بني محروق غامق",
+    "en": "Dark burnt brown",
+    "sl": "Temno žgano rjava",
+    "hex": "#4a2d1f"
+   },
+   "sand": {
+    "ar": "رملي",
+    "en": "Sand",
+    "sl": "Peščena",
+    "hex": "#cdb48f"
+   },
+   "greige": {
+    "ar": "جريج",
+    "en": "Greige",
+    "sl": "Greige",
+    "hex": "#a99c8c"
+   },
+   "lgray": {
+    "ar": "جراي فاتح",
+    "en": "Light grey",
+    "sl": "Svetlo siva",
+    "hex": "#a4acb1"
+   },
+   "dgray": {
+    "ar": "جراي غامق",
+    "en": "Dark grey",
+    "sl": "Temno siva",
+    "hex": "#474d53"
+   },
+   "white": {
+    "ar": "أبيض",
+    "en": "White",
+    "sl": "Bela",
+    "hex": "#eeeeea"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#1d3f5f"
+   },
+   "red": {
+    "ar": "أحمر راقي",
+    "en": "Deep red",
+    "sl": "Temno rdeča",
+    "hex": "#8f2329"
+   },
+   "yellow": {
+    "ar": "أصفر سبورت",
+    "en": "Sport yellow",
+    "sl": "Športno rumena",
+    "hex": "#d09a22"
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#1b1a1b"
+   }
+  },
+  "mid_only_when_lay_3": {
+   "havan": {
+    "ar": "هافان",
+    "en": "Havana",
+    "sl": "Havana",
+    "hex": "#a5713f"
+   },
+   "lbrown": {
+    "ar": "بني محروق فاتح",
+    "en": "Light burnt brown",
+    "sl": "Svetlo žgano rjava",
+    "hex": "#875236"
+   },
+   "dbrown": {
+    "ar": "بني محروق غامق",
+    "en": "Dark burnt brown",
+    "sl": "Temno žgano rjava",
+    "hex": "#4a2d1f"
+   },
+   "sand": {
+    "ar": "رملي",
+    "en": "Sand",
+    "sl": "Peščena",
+    "hex": "#cdb48f"
+   },
+   "greige": {
+    "ar": "جريج",
+    "en": "Greige",
+    "sl": "Greige",
+    "hex": "#a99c8c"
+   },
+   "lgray": {
+    "ar": "جراي فاتح",
+    "en": "Light grey",
+    "sl": "Svetlo siva",
+    "hex": "#a4acb1"
+   },
+   "dgray": {
+    "ar": "جراي غامق",
+    "en": "Dark grey",
+    "sl": "Temno siva",
+    "hex": "#474d53"
+   },
+   "white": {
+    "ar": "أبيض",
+    "en": "White",
+    "sl": "Bela",
+    "hex": "#eeeeea"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#1d3f5f"
+   },
+   "red": {
+    "ar": "أحمر راقي",
+    "en": "Deep red",
+    "sl": "Temno rdeča",
+    "hex": "#8f2329"
+   },
+   "yellow": {
+    "ar": "أصفر سبورت",
+    "en": "Sport yellow",
+    "sl": "Športno rumena",
+    "hex": "#d09a22"
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#1b1a1b"
+   }
+  },
+  "line": {
+   "havan": {
+    "ar": "هافان",
+    "en": "Havana",
+    "sl": "Havana",
+    "hex": "#a5713f"
+   },
+   "lbrown": {
+    "ar": "بني محروق فاتح",
+    "en": "Light burnt brown",
+    "sl": "Svetlo žgano rjava",
+    "hex": "#875236"
+   },
+   "dbrown": {
+    "ar": "بني محروق غامق",
+    "en": "Dark burnt brown",
+    "sl": "Temno žgano rjava",
+    "hex": "#4a2d1f"
+   },
+   "sand": {
+    "ar": "رملي",
+    "en": "Sand",
+    "sl": "Peščena",
+    "hex": "#cdb48f"
+   },
+   "greige": {
+    "ar": "جريج",
+    "en": "Greige",
+    "sl": "Greige",
+    "hex": "#a99c8c"
+   },
+   "lgray": {
+    "ar": "جراي فاتح",
+    "en": "Light grey",
+    "sl": "Svetlo siva",
+    "hex": "#a4acb1"
+   },
+   "dgray": {
+    "ar": "جراي غامق",
+    "en": "Dark grey",
+    "sl": "Temno siva",
+    "hex": "#474d53"
+   },
+   "white": {
+    "ar": "أبيض",
+    "en": "White",
+    "sl": "Bela",
+    "hex": "#eeeeea"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#1d3f5f"
+   },
+   "red": {
+    "ar": "أحمر راقي",
+    "en": "Deep red",
+    "sl": "Temno rdeča",
+    "hex": "#8f2329"
+   },
+   "yellow": {
+    "ar": "أصفر سبورت",
+    "en": "Sport yellow",
+    "sl": "Športno rumena",
+    "hex": "#d09a22"
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#1b1a1b"
+   }
+  },
+  "logo": {
+   "none": {
+    "ar": "من غير لوجو",
+    "en": "No logo"
+   },
+   "brand": {
+    "ar": "لوجو الماركة أو اسم المركب",
+    "en": "Boat brand or name"
+   }
+  }
+ },
+ "uph": {
+  "stitch": {
+   "plain": {
+    "ar": "سادة",
+    "en": "Plain"
+   },
+   "diamond": {
+    "ar": "كابوتنيه دايموند",
+    "en": "Diamond quilt"
+   },
+   "lines": {
+    "ar": "قنوات طولية",
+    "en": "Channels"
+   }
+  },
+  "main": {
+   "cream": {
+    "ar": "أوف وايت",
+    "en": "Off-white",
+    "sl": "Umazano bela",
+    "hex": "#e9e4da"
+   },
+   "cognac": {
+    "ar": "كونياك",
+    "en": "Cognac",
+    "sl": "Konjak",
+    "hex": "#9a5f3a"
+   },
+   "havan": {
+    "ar": "هافان",
+    "en": "Havana",
+    "sl": "Havana",
+    "hex": "#a8713f"
+   },
+   "caramel": {
+    "ar": "كراميل",
+    "en": "Caramel",
+    "sl": "Karamela",
+    "hex": "#c49465"
+   },
+   "brown": {
+    "ar": "بني محروق",
+    "en": "Burnt brown",
+    "sl": "Žgano rjava",
+    "hex": "#573526"
+   },
+   "lgray": {
+    "ar": "جراي فاتح",
+    "en": "Light grey",
+    "sl": "Svetlo siva",
+    "hex": "#b1b6b9"
+   },
+   "dgray": {
+    "ar": "جراي غامق",
+    "en": "Dark grey",
+    "sl": "Temno siva",
+    "hex": "#53585d"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#223c58"
+   },
+   "red": {
+    "ar": "أحمر",
+    "en": "Red",
+    "sl": "Rdeča",
+    "hex": "#8a2229"
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#222224"
+   }
+  },
+  "trim": {
+   "cream": {
+    "ar": "أوف وايت",
+    "en": "Off-white",
+    "sl": "Umazano bela",
+    "hex": "#e9e4da"
+   },
+   "cognac": {
+    "ar": "كونياك",
+    "en": "Cognac",
+    "sl": "Konjak",
+    "hex": "#9a5f3a"
+   },
+   "havan": {
+    "ar": "هافان",
+    "en": "Havana",
+    "sl": "Havana",
+    "hex": "#a8713f"
+   },
+   "caramel": {
+    "ar": "كراميل",
+    "en": "Caramel",
+    "sl": "Karamela",
+    "hex": "#c49465"
+   },
+   "brown": {
+    "ar": "بني محروق",
+    "en": "Burnt brown",
+    "sl": "Žgano rjava",
+    "hex": "#573526"
+   },
+   "lgray": {
+    "ar": "جراي فاتح",
+    "en": "Light grey",
+    "sl": "Svetlo siva",
+    "hex": "#b1b6b9"
+   },
+   "dgray": {
+    "ar": "جراي غامق",
+    "en": "Dark grey",
+    "sl": "Temno siva",
+    "hex": "#53585d"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#223c58"
+   },
+   "red": {
+    "ar": "أحمر",
+    "en": "Red",
+    "sl": "Rdeča",
+    "hex": "#8a2229"
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#222224"
+   }
+  }
+ },
+ "paint": {
+  "c": {
+   "white": {
+    "ar": "أبيض لؤلؤي",
+    "en": "Pearl white",
+    "sl": "Biserno bela",
+    "hex": "#f4f4f1"
+   },
+   "ivory": {
+    "ar": "عاجي",
+    "en": "Ivory",
+    "sl": "Slonokoščena",
+    "hex": "#e8dfcc"
+   },
+   "lgray": {
+    "ar": "جراي فاتح",
+    "en": "Light grey",
+    "sl": "Svetlo siva",
+    "hex": "#b9c0c4"
+   },
+   "graph": {
+    "ar": "جرافيت",
+    "en": "Graphite",
+    "sl": "Grafitna",
+    "hex": "#3c4247"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#1a3550"
+   },
+   "sea": {
+    "ar": "أخضر بحري",
+    "en": "Sea green",
+    "sl": "Morsko zelena",
+    "hex": "#1f4f4c"
+   },
+   "red": {
+    "ar": "أحمر نبيتي",
+    "en": "Burgundy",
+    "sl": "Bordo",
+    "hex": "#6d1f28"
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#17191b"
+   }
+  }
+ },
+ "stripe": {
+  "c": {
+   "sea": {
+    "ar": "أزرق غويط",
+    "en": "Deep sea",
+    "sl": "Globoko morje",
+    "hex": "#0f3d4c"
+   },
+   "none": {
+    "ar": "من غير استيكر",
+    "en": "No graphics",
+    "sl": "Brez nalepk",
+    "hex": null
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#17191b"
+   },
+   "graph": {
+    "ar": "جرافيت",
+    "en": "Graphite",
+    "sl": "Grafitna",
+    "hex": "#3c4247"
+   },
+   "gold": {
+    "ar": "دهبي مطفي",
+    "en": "Matt gold",
+    "sl": "Mat zlata",
+    "hex": "#a98645"
+   },
+   "red": {
+    "ar": "أحمر",
+    "en": "Red",
+    "sl": "Rdeča",
+    "hex": "#9d2830"
+   },
+   "sky": {
+    "ar": "أزرق سما",
+    "en": "Sky blue",
+    "sl": "Nebesno modra",
+    "hex": "#5c93ab"
+   },
+   "white": {
+    "ar": "أبيض",
+    "en": "White",
+    "sl": "Bela",
+    "hex": "#f2f2ef"
+   }
+  }
+ },
+ "dash": {
+  "c": {
+   "carbon": {
+    "ar": "كربون",
+    "en": "Carbon",
+    "sl": "Karbon",
+    "hex": "#26343a"
+   },
+   "black": {
+    "ar": "أسود مطفي",
+    "en": "Matt black",
+    "sl": "Mat črna",
+    "hex": "#161719"
+   },
+   "wood": {
+    "ar": "خشبي",
+    "en": "Wood tone",
+    "sl": "Lesni ton",
+    "hex": "#74462a"
+   },
+   "cream": {
+    "ar": "أوف وايت",
+    "en": "Off-white",
+    "sl": "Umazano bela",
+    "hex": "#e4dfd4"
+   },
+   "silver": {
+    "ar": "فضي",
+    "en": "Silver",
+    "sl": "Srebrna",
+    "hex": "#a9afb3"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#1d3650"
+   }
+  }
+ },
+ "canopy": {
+  "c": {
+   "sea": {
+    "ar": "أزرق غويط",
+    "en": "Deep sea",
+    "sl": "Globoko morje",
+    "hex": "#123a47"
+   },
+   "black": {
+    "ar": "أسود",
+    "en": "Black",
+    "sl": "Črna",
+    "hex": "#1b1d1f"
+   },
+   "navy": {
+    "ar": "أزرق بحري",
+    "en": "Navy",
+    "sl": "Mornarsko modra",
+    "hex": "#1c3149"
+   },
+   "sand": {
+    "ar": "رملي",
+    "en": "Sand",
+    "sl": "Peščena",
+    "hex": "#c9b592"
+   },
+   "dgray": {
+    "ar": "جراي غامق",
+    "en": "Dark grey",
+    "sl": "Temno siva",
+    "hex": "#4b5055"
+   },
+   "white": {
+    "ar": "أوف وايت",
+    "en": "Off-white",
+    "sl": "Umazano bela",
+    "hex": "#e9e6de"
+   },
+   "red": {
+    "ar": "نبيتي",
+    "en": "Burgundy",
+    "sl": "Bordo",
+    "hex": "#6a2029"
+   }
+  }
+ }
+}

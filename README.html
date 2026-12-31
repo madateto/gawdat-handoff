@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسليم تصميم استوديو جودت مارين</title>
+<style>body{font:17px/1.85 "Segoe UI",Tahoma,Arial,sans-serif;color:#0b2c35;background:#f3f5f4;max-width:860px;margin:auto;padding:32px 20px 80px}h1{font-size:30px;line-height:1.4}h2{font-size:22px;margin-top:44px;border-bottom:1px solid #cbd6d6;padding-bottom:6px}li{margin:7px 0}code{direction:ltr;unicode-bidi:isolate;background:#e2eae9;border-radius:4px;padding:1px 6px;font-size:14px}pre{direction:ltr;text-align:left;background:#0b2c35;color:#eef4f3;padding:16px;border-radius:8px;overflow:auto;font-size:14px;line-height:1.6}pre code{background:none;padding:0}.key{background:#fff;border:1px solid #cbd6d6;border-radius:8px;padding:12px 18px}table{width:100%;border-collapse:collapse}td,th{text-align:start;vertical-align:top;border-bottom:1px solid #cbd6d6;padding:9px 6px}</style></head><body>
+<h1>تركيب التصميم الجديد على موقع استوديو جودت مارين</h1>
+<div class="key"><p><b>المطلوب:</b> التصميم اللي في فولدر <code>design</code> يتركب على كود الموقع الحالي، والتعديل يتم على <b>صور مركب العميل نفسها</b> بخدمة الذكاء الاصطناعي الموجودة في الموقع.</p>
+<p><b>مهم:</b> التصميم نموذج شكل بس. دلوقتي بيلوّن مركب مثال مرسوم جواه، وما بيبعتش صور ولا بيعدّلها.</p></div>
+
+<h2>تشغيل النموذج للفرجة</h2>
+<p>من جوه فولدر <code>design</code> شغّل السطر ده، وافتح <code>http://127.0.0.1:8765</code>. بعدها اضغط «جرّب بكود <bdi>GM-2417</bdi>».</p>
+<pre><code>python -m http.server 8765 --bind 127.0.0.1</code></pre>
+
+<h2>قبل أي تعديل</h2>
+<ol><li>نسخة احتياطية من الكود والداتا، ويتجرب إنها بترجع.</li><li>الشغل يبقى على نسخة تجربة، والموقع الحالي يفضل شغال لحد ما الجديد يتوافق عليه.</li><li>تأكيد العنوان الصح: مذكور في ورق المشروع <code>smartstudio.gawdatmarine.eu</code> و<code>studio.gawdatmarine.eu</code>.</li></ol>
+
+<h2>التعديل الحقيقي على صور العميل</h2>
+<ol>
+<li>العميل يرفع من صورة لـ <bdi>4</bdi> صور لمركبه، منهم واحدة على الأقل من بره.</li>
+<li>السيرفر يستقبل الصور الأصلية مع الاختيارات، ويتأكد من الكود ومن نوع الملفات وحجمها.</li>
+<li>كل صورة تتبعت لخدمة تعديل الصور <b>كصورة أساس يتعدل عليها</b>، مش وصف يترسم منه مركب جديد.</li>
+<li>النتيجة ترجع بنفس المركب ونفس زاوية التصوير ونفس المقاس، من غير قص.</li>
+<li>لو فيه كذا صورة، أول نتيجة تتبعت كمرجع مع باقي الصور، عشان التصميم يبقى واحد من كل الزوايا.</li>
+<li>العميل يشوف قبل وبعد: صورته الأصلية قدام نتيجتها.</li></ol>
+
+<h3>البيانات اللي التصميم بيجمعها</h3>
+<p>دي صيغة مقترحة، وتتغير حسب كود الموقع. القيم المسموحة كلها بالأسماء والألوان في <code>options.json</code>.</p>
+<pre><code>POST /api/visuals        (multipart/form-data)
+photos[]   1-4 original image files, slot order: outside, cockpit, outside 2, detail
+code       invitation code, checked on the server
+choices    {
+  "work":   ["foam", "uph"],
+  "foam":   {"plan":"geo", "top":"navy", "lay":"3", "mid":"red", "line":"white", "logo":"none"},
+  "uph":    {"stitch":"diamond", "main":"cream", "trim":"cognac"}
+}
+count      1-4</code></pre>
+
+<h3>نص التعديل المقترح</h3>
+<p>نقطة بداية وتتجرب على صور حقيقية. السيرفر يحط فيه البنود المختارة بس، وبالاسم الإنجليزي وكود اللون.</p>
+<pre><code>Edit this exact photo of a real boat. Keep the same boat, camera angle,
+framing, proportions, lighting, background and people.
+Change ONLY the items listed below. Everything not listed must stay as it is.
+
+- Floor: foam teak (EVA) covering the full existing floor area, edge to edge.
+  Pattern: {plan}. Face colour: {top} {hex}. Line colour: {line} {hex}.
+- Seats: keep the existing cushion shapes and divisions. Change the cover only.
+  Stitching: {stitch}. Main colour: {main} {hex}. Trim: {trim} {hex}.
+- (only the other selected items)
+
+Do not add, remove or move equipment. Do not add text or logos unless listed.
+Return the full image at the same aspect ratio, uncropped.</code></pre>
+
+<h2>أماكن التوصيل في الكود</h2>
+<p>كلها في <code>design/app.js</code>، والبحث يبقى باسم الدالة.</p>
+<table><tr><th>المكان</th><th>دلوقتي</th><th>المطلوب</th></tr>
+<tr><td><code>S0.photos</code></td><td>بيبدأ بصورتين مثال <code>out</code> و<code>in</code></td><td>يبدأ فاضي</td></tr>
+<tr><td>حدث <code>change</code> و<code>urls</code></td><td>بيحفظ لينك مؤقت للعرض بس</td><td>يحتفظ بالملف نفسه عشان يتبعت</td></tr>
+<tr><td><code>studio</code> و<code>picture</code></td><td>بيعرضوا <code>before.jpg</code> وبيلوّنوا المركب المثال</td><td>يعرضوا صورة العميل. التلوين اللحظي على صورته شغل زيادة، ولو اتأجل يتكتب إن الألوان هتظهر بعد التوليد</td></tr>
+<tr><td><code>make</code></td><td>انتظار وهمي حوالي <bdi>3</bdi> ثواني</td><td>يبعت للسيرفر ويستنى النتيجة، ويعرض رسالة وزرار إعادة لو حصل خطأ</td></tr>
+<tr><td><code>shots</code> و<code>MIX</code></td><td>ألوان بديلة ثابتة للتصور التاني والتالت والرابع</td><td>عدد النتايج يساوي العدد المطلوب، والأول دايمًا باختيارات العميل بالظبط</td></tr>
+<tr><td><code>V.result</code> و<code>thumbs</code></td><td>صور المركب المثال</td><td>الصور الراجعة من السيرفر، وتبديل بين صور العميل المرفوعة</td></tr>
+<tr><td>حدث <code>submit</code> و<code>try</code></td><td>أي كود بيدخل</td><td>الكود يتراجع على السيرفر، وزرار التجربة يتشال</td></tr>
+<tr><td><code>send</code></td><td>رسالة شكل بس</td><td>يحفظ الطلب ويبعت التنبيه للفريق</td></tr>
+<tr><td><code>team</code> و<code>office</code> و<code>inv</code></td><td>دخول وبيانات مثال</td><td>يتوصلوا بالدخول والدعوات الموجودة في الموقع</td></tr></table>
+
+<h2>تعديلات اتعملت على التصميم وتتحافظ عليها</h2>
+<ul><li>الصورة ما تغطيش الاختيارات: جنبها على الكمبيوتر والموبايل بالعرض، وأصغر وثابتة وقت الاختيار على الموبايل بالطول.</li><li>عطل «أكتر من تصور» اتصلح: لون الاستيكر في أول سطر من <code>MIX</code> كان مش موجود.</li></ul>
+
+<h2>الأمان</h2>
+<ul><li>مفتاح الخدمة على السيرفر بس، وما يظهرش في كود الصفحة.</li><li>السيرفر يرفض التوليد من غير دخول أو كود صالح، وعليه حد يومي.</li><li>الكود ليه مدة وعدد تصورات، والفريق يقدر يقفله.</li><li>صور العملاء ونتايجها ما تفتحش لحد مش مسموح له.</li></ul>
+
+<h2>التجربة قبل التسليم</h2>
+<ul><li>صور لمركبين حقيقيين على الأقل، منهم صورة بالطول.</li><li>نفس المركب والزاوية، والصورة كاملة.</li><li>البنود اللي ما اتختارتش ما اتغيرتش.</li><li>الأرضية مغطية المساحة كلها وبالتخطيط المختار.</li><li>الكنبة بنفس تقسيمتها.</li><li>كل صور المركب بنفس الألوان والتصميم.</li><li>لو اتطلب <bdi>3</bdi> تصورات يطلعوا <bdi>3</bdi>.</li><li>العربي والإنجليزي والسلوفيني، على موبايل وكمبيوتر.</li></ul>
+
+<h2>أسئلة لجودت مارين</h2>
+<ul><li>الكود ليه مدة قد إيه، وبكام تصور؟</li><li>تنبيه طلب العميل يوصل لمين؟</li><li>علامة مائية على كل صورة ولا لأ؟</li><li>صور العملاء تتحفظ قد إيه؟</li></ul>
+</body></html>
