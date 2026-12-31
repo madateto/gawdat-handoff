@@ -43,7 +43,8 @@ const W={
  t3p:['لكل واحد دور وحد يومي للتصورات.','Everyone has a role and a daily visual limit.','Vsak ima vlogo in dnevno omejitev vizualizacij.'],r1:['مدير','Manager','Vodja'],r2:['مبيعات','Sales','Prodaja'],r3:['تصميم','Design','Oblikovanje'],perDay:['تصور في اليوم','visuals a day','vizualizacij na dan'],mem:['عضو','Member','Član'],less:['أقل','Fewer','Manj'],more:['أكتر','More','Več'],
  t4p:['اللي بيظهر للعميل على التصورات وصفحة الدخول.','What customers see on visuals and on the entry page.','Kaj stranke vidijo na vizualizacijah in vstopni strani.'],bn:['اسم البراند','Brand name','Ime znamke'],wm:['النص على التصور','Text on the visual','Besedilo na vizualizaciji'],acc:['دخول العملاء','Customer access','Dostop strank'],a1:['مفتوح للكل','Open to all','Odprt za vse'],a2:['بدعوة بس','Invitation only','Samo z vabilom'],a3:['مقفول','Closed','Zaprt'],
  way:['طريقة الاختيار','How they choose','Način izbire'],
- menu:['اللغة','Language','Jezik'],pieces:['بنود التجديد','Parts to renew','Deli za obnovo']
+ menu:['اللغة','Language','Jezik'],pieces:['بنود التجديد','Parts to renew','Deli za obnovo'],
+ theme:['المظهر','Theme','Tema'],toDark:['الوضع الليلي','Dark mode','Temni način'],toLight:['الوضع النهاري','Light mode','Svetli način']
 };
 const PARTS={
  foam:{n:['أرضية فوم تيك','Foam teak floor','Tla iz penaste tikovine'],d:['على الأرضية والسلم وبلاتفورم السباحة، بخطوط وألوان من اختيارك.','On the floor, the step and the swim platform, in the pattern and colours you choose.','Na tleh, stopnici in kopalni ploščadi, v vzorcu in barvah po vaši izbiri.'],pic:'floor'},

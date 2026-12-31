@@ -2,6 +2,9 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,EASE='cubic-bezier(.2,.75,.15,1)',LANGS=['ar','en','sl'],LN=['العربية','English','Slovenščina'],LS=['ع','EN','SL'];
 let L=0;const T=a=>a[L],w=k=>W[k][L],say=t=>{$('#live').textContent=t};
+let dark=false;
+try{dark=localStorage.getItem('gm_theme')==='dark'}catch{}
+const applyTheme=()=>{document.documentElement.dataset.theme=dark?'dark':'light';for(const b of $$('[data-theme]')){b.setAttribute('aria-pressed',dark);b.setAttribute('aria-label',w(dark?'toLight':'toDark'));b.title=w(dark?'toLight':'toDark')}};
 
 /* ---------- materials ---------- */
 const FOAM={havan:['هافان','Havana','Havana','#a5713f'],lbrown:['بني محروق فاتح','Light burnt brown','Svetlo žgano rjava','#875236'],dbrown:['بني محروق غامق','Dark burnt brown','Temno žgano rjava','#4a2d1f'],sand:['رملي','Sand','Peščena','#cdb48f'],greige:['جريج','Greige','Greige','#a99c8c'],lgray:['جراي فاتح','Light grey','Svetlo siva','#a4acb1'],dgray:['جراي غامق','Dark grey','Temno siva','#474d53'],white:['أبيض','White','Bela','#eeeeea'],navy:['أزرق بحري','Navy','Mornarsko modra','#1d3f5f'],red:['أحمر راقي','Deep red','Temno rdeča','#8f2329'],yellow:['أصفر سبورت','Sport yellow','Športno rumena','#d09a22'],black:['أسود','Black','Črna','#1b1a1b']};
@@ -71,12 +74,13 @@ function paintTo(b,to,ms=750){const id=++run;if(!cur||calm||!ms){cur=to;b.draw(t
 
 /* ---------- shell ---------- */
 const langs=()=>`<div class="langs" role="group" aria-label="${w('menu')}">${LANGS.map((l,i)=>`<button data-lang="${i}" lang="${l}" aria-label="${LN[i]}" aria-pressed="${i===L}">${LS[i]}</button>`).join('')}</div>`;
+const themeBtn=()=>`<button type="button" class="theme-toggle" data-theme aria-pressed="${dark}" aria-label="${w(dark?'toLight':'toDark')}" title="${w(dark?'toLight':'toDark')}"><span class="sun" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><span class="moon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>`;
 const mark='<span class="mark" dir="ltr">Gawdat Marine</span>';
 const pad=(t,c='',a='')=>`<button class="pad ${c}" ${a}><span>${t}</span></button>`;
 
 /* ---------- home ---------- */
 const home=()=>`
-<header class="top"><a href="#" data-go="home" aria-label="${w('brand')}">${mark}</a><nav><button data-to="tour">${w('navItems')}</button><button data-to="how">${w('navHow')}</button></nav>${langs()}<button class="team" data-go="team">${w('navTeam')}</button></header>
+<header class="top"><a href="#" data-go="home" aria-label="${w('brand')}">${mark}</a><nav><button data-to="tour">${w('navItems')}</button><button data-to="how">${w('navHow')}</button></nav>${langs()}${themeBtn()}<button class="team" data-go="team">${w('navTeam')}</button></header>
 <main>
 <section class="hero"><picture><source media="(max-aspect-ratio:17/20)" srcset="herop.jpg"><img src="hero.jpg" alt=""></picture><div class="water"></div>
  <div class="say"><h1><span><b>${w('heroA')}</b></span><span><b>${w('heroB')}</b></span></h1><p>${w('heroP')}</p></div>
@@ -106,7 +110,7 @@ function showPart(k){if(k===tour)return;tour=k;for(const i of $$('.views img')){
 
 /* ---------- studio ---------- */
 const STEP=['s1','s2','s3','s4','s5'];
-const studio=()=>`<header class="top solid"><a href="#" data-go="home" aria-label="${w('brand')}">${mark}</a><ol class="prog">${STEP.map(s=>`<li><span>${w(s)}</span></li>`).join('')}</ol>${langs()}<button class="team" data-go="home">${w('close')}</button></header>
+const studio=()=>`<header class="top solid"><a href="#" data-go="home" aria-label="${w('brand')}">${mark}</a><ol class="prog">${STEP.map(s=>`<li><span>${w(s)}</span></li>`).join('')}</ol>${langs()}${themeBtn()}<button class="team" data-go="home">${w('close')}</button></header>
 <main class="studio"><div class="stage"><div class="cam"><img class="base" src="before.jpg" alt=""><div class="new"></div><div class="oldv"><img src="before.jpg" alt=""></div></div><i class="grip"></i><b class="tag l">${w('before')}</b><b class="tag r">${w('after')}</b><input class="rng" type="range" dir="ltr" min="0" max="100" value="0" aria-label="${w('cmpL')}"><div class="busy" hidden><p></p><i></i></div></div>
 <div class="tray"><div class="ask"><h1 tabindex="-1"></h1><p class="sub"></p></div><div class="body"></div></div>
 <div class="bar"><button class="link back">${w('back')}</button><p class="why"></p>${pad('','dark go')}</div></main>`;
@@ -153,11 +157,11 @@ function make(){const b=$('.busy'),L3=['w1','w2','w3'];$('.go').disabled=true;$(
  const t=()=>{if(page!=='studio'){busy=false;return}if(n<3){$('p',b).textContent=w(L3[n]);say(w(L3[n]));b.style.setProperty('--p',n/3);requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.setProperty('--p',(n)/3)));n++;setTimeout(t,1050)}else{b.hidden=true;busy=false;shot=0;photo='stern';setCut(100);go(S.i+1).then(()=>sweep([[100,300],[0,1700],[50,1000]]))}};t()}
 
 /* ---------- team ---------- */
-const team=()=>`<main class="gate"><img src="side.jpg" alt=""><div class="panel"><header>${`<a href="#" data-go="home">${mark}</a>`}${langs()}</header><div><h1 tabindex="-1">${w('tmH')}</h1><p>${w('tmP')}</p><label>${w('mail')}<input dir="ltr" readonly placeholder="name@company.com"></label><label>${w('pass')}<input dir="ltr" readonly placeholder="••••••••"></label>${pad(w('signin'),'dark','id="signin"')}<p class="tiny">${w('tmNote')}</p></div></div></main>`;
+const team=()=>`<main class="gate"><img src="side.jpg" alt=""><div class="panel"><header>${`<a href="#" data-go="home">${mark}</a>`}<div class="hdr-tools">${langs()}${themeBtn()}</div></header><div><h1 tabindex="-1">${w('tmH')}</h1><p>${w('tmP')}</p><label>${w('mail')}<input dir="ltr" readonly placeholder="name@company.com"></label><label>${w('pass')}<input dir="ltr" readonly placeholder="••••••••"></label>${pad(w('signin'),'dark','id="signin"')}<p class="tiny">${w('tmNote')}</p></div></div></main>`;
 const inv=[{c:'GM-2417',m:'modeA',a:2,b:4,l:'cust',n:1},{c:'GM-1986',m:'modeB',a:1,b:1,l:'cust',n:2},{c:'GM-3052',m:'modeA',a:0,b:4,l:'cust',n:3}];
 const mem=[['r1',40],['r2',15],['r2',15],['r3',25]],cfg={bn:'Gawdat Marine',wa:'',wm:'Gawdat Marine Studio',acc:'a2'};let nMode='modeA',nUse=4;
 const REC=[[0,24,'stSent'],[2,31,'stSeen'],[1,27,'stNew'],[3,22,'stSeen']];
-const office=()=>`<header class="top solid"><a href="#" data-go="home" aria-label="${w('brand')}">${mark}</a><nav class="otabs">${['t1','t2','t3','t4'].map(t=>`<button data-tab="${t}" aria-current="${t===tab}">${w(t)}</button>`).join('')}</nav>${langs()}<button class="team" data-go="home">${w('close')}</button></header><main class="office">${O[tab]()}</main>`;
+const office=()=>`<header class="top solid"><a href="#" data-go="home" aria-label="${w('brand')}">${mark}</a><nav class="otabs">${['t1','t2','t3','t4'].map(t=>`<button data-tab="${t}" aria-current="${t===tab}">${w(t)}</button>`).join('')}</nav>${langs()}${themeBtn()}<button class="team" data-go="home">${w('close')}</button></header><main class="office">${O[tab]()}</main>`;
 const O={
  t1:()=>`<h1 tabindex="-1">${w('t1')}</h1><p class="sub">${w('t1p')}</p><div class="gal">${REC.map(([p,f,s],i)=>`<figure class="${i?'':'big'}"><img src="pk${p}.jpg" alt=""><figcaption><b>${w('feet')(f)}</b><span>${T(PACKS[p].n)}، ${w('nParts')(6)}</span><em class="${s}">${w(s)}</em></figcaption></figure>`).join('')}</div>`.replaceAll('،',L?',':'،'),
  t2:()=>`<h1 tabindex="-1">${w('t2')}</h1><p class="sub">${w('t2p')}</p><div class="cols"><form class="mk"><h2>${w('nInv')}</h2><label>${w('lab')}<input id="il" autocomplete="off"></label><fieldset><legend>${w('way')}</legend><div class="seg two">${['modeA','modeB'].map(m=>`<button type="button" data-im="${m}" aria-pressed="${m===nMode}">${w(m)}</button>`).join('')}</div></fieldset><fieldset><legend>${w('uses')}</legend><div class="seg">${[1,2,4,8].map(n=>`<button type="button" data-iu="${n}" aria-pressed="${n===nUse}">${n}</button>`).join('')}</div></fieldset>${pad(w('mk'),'dark','type="submit"')}</form><ul class="invs">${inv.map((v,i)=>`<li><div><b dir="ltr">${v.c}</b><span>${esc(v.t||w(v.l)+' '+v.n)}</span></div><div><span>${w(v.m)}</span><span>${w('used')(v.a,v.b)}</span></div><button class="link" data-copy="${i}">${w('copy')}</button></li>`).join('')}</ul></div>`,
@@ -167,7 +171,7 @@ const O={
 /* ---------- moving between pages ---------- */
 const PG={home,studio,team,office};
 function lang(){document.documentElement.lang=LANGS[L];document.documentElement.dir=L?'ltr':'rtl'}
-function mount(){lang();$('#app').innerHTML=PG[page]();document.body.className='p-'+page;heroB=null;cur=null;run++;
+function mount(){lang();applyTheme();$('#app').innerHTML=PG[page]();document.body.className='p-'+page;heroB=null;cur=null;run++;
  if(page==='home'){heroStart();watch()}if(page==='studio'){IW=2100;IH=1400;draw();setCut(flow()[S.i].v==='result'?50:0);camera();picture(0);requestAnimationFrame(()=>requestAnimationFrame(()=>$('.stage')?.classList.add('move')))}}
 async function swap(f){if(moving)return;const run_=()=>{f();mount();scrollTo({top:0,behavior:'instant'})};if(!calm&&document.startViewTransition){moving=true;const v=document.startViewTransition(run_);await v.finished.catch(()=>{});moving=false}else run_();$('h1[tabindex]')?.focus({preventScroll:true})}
 const to=(p,f)=>swap(()=>{f?.();page=p});
@@ -177,6 +181,7 @@ const keep=()=>{const y=scrollY,x=$('.tabs')?.scrollLeft;draw();scrollTo({top:y,
 const press=(a,b)=>{for(const x of $$(a))x.setAttribute('aria-pressed',x===b)};
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;if(b.tagName==='A')e.preventDefault();if(busy&&d.go!=='home')return;
  if(d.lang){if(+d.lang===L)return;const y=scrollY;swap(()=>{L=+d.lang}).then(()=>{});requestAnimationFrame(()=>scrollTo({top:page==='home'?y:0,behavior:'instant'}))}
+ else if(d.theme!==undefined){dark=!dark;try{localStorage.setItem('gm_theme',dark?'dark':'light')}catch{}applyTheme();say(w(dark?'toDark':'toLight'))}
  else if(d.go)to(d.go)
  else if(d.to)$('#'+d.to).scrollIntoView({behavior:calm?'instant':'smooth'})
  else if(d.floor)heroFloor(d.floor)
